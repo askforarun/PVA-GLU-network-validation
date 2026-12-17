@@ -78,6 +78,24 @@ before the 21-stage temperature/pressure equilibration, not production
 endpoints. The large coordinate and network-topology files are gzip-compressed
 to keep individual repository files below common hosting limits.
 
+The LAMMPS-to-GROMACS file conversion was performed with
+[`lammps_to_gro`](https://github.com/askforarun/lammps_to_gro). The GROMACS
+configurations distributed here are subsequent anisocompression outputs, not
+the converter's immediate outputs.
+
+Final potential energies and step counts from the subsequent GROMACS
+steepest-descent minimizations are summarized in
+[`gromacs/post_conversion_minimization_energies.csv`](gromacs/post_conversion_minimization_energies.csv).
+The minimizations used an energy tolerance of 1000 kJ mol$^{-1}$ nm$^{-1}$;
+the values are post-conversion minimization results, not energies of the
+conversion itself and not a direct LAMMPS-versus-GROMACS energy-equivalence
+test. Total energies also scale with system size and should not be compared
+across strand lengths as if they were per-atom values. The summary was
+transcribed from the per-replica `minimize_gromacs.log` files; those full logs
+and the immediate pre-minimization converted coordinates are not included in
+this repository, so the CSV is an archived result summary rather than a
+standalone rerun of that minimization.
+
 To preprocess a representative first equilibration stage, decompress the two
 compressed files in one replica directory and run `grompp` from that directory:
 

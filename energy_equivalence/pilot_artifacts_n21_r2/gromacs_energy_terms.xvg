@@ -1,0 +1,34 @@
+# This file was created Thu Dec 17 10:12:39 2026
+# Created by:
+#                      :-) GROMACS - gmx energy, 2026.1 (-:
+# 
+# Executable:   /opt/gridware/depots/761a7df9/el9/pkg/apps/gromacs_cuda/2026.1/gcc-11.5.0+python3-3.10.5+openmpi-5.0.9+fftw3_float-3.3.10+nvidia-cuda-12.3.2+openblas-0.3.21/bin/gmx
+# Data prefix:  /opt/gridware/depots/761a7df9/el9/pkg/apps/gromacs_cuda/2026.1/gcc-11.5.0+python3-3.10.5+openmpi-5.0.9+fftw3_float-3.3.10+nvidia-cuda-12.3.2+openblas-0.3.21
+# Working dir:  /mnt/scratch/users/ass2009/hydrogel_simulation/repository_exports/PVA-GLU-network-validation/energy_equivalence/run_n21_replica2_matching_mdp
+# Command line:
+#   gmx energy -f rerun.edr -o gromacs_energy_terms.xvg
+# gmx energy is part of G R O M A C S:
+#
+# GROningen MAchine for Chemical Simulation
+#
+@    title "GROMACS Energies"
+@    xaxis  label "Time (ps)"
+@    yaxis  label "(kJ/mol)"
+@TYPE xy
+@ view 0.15, 0.15, 0.75, 0.85
+@ legend on
+@ legend box on
+@ legend loctype view
+@ legend 0.78, 0.8
+@ legend length 2
+@ s0 legend "Bond"
+@ s1 legend "Angle"
+@ s2 legend "Proper Dih."
+@ s3 legend "LJ-14"
+@ s4 legend "Coulomb-14"
+@ s5 legend "LJ (SR)"
+@ s6 legend "Disper. corr."
+@ s7 legend "Coulomb (SR)"
+@ s8 legend "Coul. recip."
+@ s9 legend "Potential"
+    0.000000  958387.250000  1406221.000000  765213.125000  336232.937500  -8278367.000000  -482323.468750  -113169.320312  4864035.500000  58037.250000  -485732.750000

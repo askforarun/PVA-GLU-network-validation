@@ -1,0 +1,104 @@
+LAMMPS (2 Aug 2023 - Update 3)
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/apps/lammps/20230802/gcc-11.4.1+fftw3_double-3.3.10+openblas-0.3.21+openmpi-4.1.5+python3-3.10.5+ffmpeg-6.0.0/lammps-2Aug2023/src/comm.cpp:98)
+  using 1 OpenMP thread(s) per MPI task
+units real
+dimension 3
+boundary p p p
+atom_style full
+bond_style harmonic
+angle_style harmonic
+dihedral_style fourier
+special_bonds amber
+pair_style lj/cut/coul/long 10.0
+pair_modify mix arithmetic tail yes
+kspace_style pppm 1.0e-4
+read_data data.same_gro_coordinates
+Reading data file ...
+  orthogonal box = (402.17415 403.03031 404.34192) to (552.63485 552.02369 550.86308)
+  1 by 1 by 1 MPI processor grid
+  reading atoms ...
+  347550 atoms
+  reading velocities ...
+  347550 velocities
+  scanning bonds ...
+  4 = max bonds/atom
+  scanning angles ...
+  6 = max angles/atom
+  scanning dihedrals ...
+  15 = max dihedrals/atom
+  reading bonds ...
+  350700 bonds
+  reading angles ...
+  659400 angles
+  reading dihedrals ...
+  1035300 dihedrals
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0        0        0.5     
+  special bond factors coul:  0        0        0.8333333333333334
+     4 = max # of 1-2 neighbors
+     7 = max # of 1-3 neighbors
+    16 = max # of 1-4 neighbors
+    19 = max # of special neighbors
+  special bonds CPU = 0.165 seconds
+  read_data CPU = 4.473 seconds
+neighbor 2.0 bin
+neigh_modify delay 0 every 1 check yes
+thermo 1
+thermo_style custom step ebond eangle edihed eimp evdwl ecoul elong etail epair emol pe
+run 0
+WARNING: No fixes with time integration, atoms won't move (src/apps/lammps/20230802/gcc-11.4.1+fftw3_double-3.3.10+openblas-0.3.21+openmpi-4.1.5+python3-3.10.5+ffmpeg-6.0.0/lammps-2Aug2023/src/verlet.cpp:60)
+PPPM initialization ...
+  using 12-bit tables for long-range coulomb (src/apps/lammps/20230802/gcc-11.4.1+fftw3_double-3.3.10+openblas-0.3.21+openmpi-4.1.5+python3-3.10.5+ffmpeg-6.0.0/lammps-2Aug2023/src/kspace.cpp:342)
+  G vector (1/distance) = 0.23240675
+  grid = 54 54 54
+  stencil order = 5
+  estimated absolute RMS force accuracy = 0.035717186
+  estimated relative force accuracy = 0.00010756124
+  using double precision FFTW3
+  3d grid and FFT values/proc = 205379 157464
+Generated 45 of 45 mixed pair_coeff terms from arithmetic mixing rule
+Neighbor list info ...
+  update: every = 1 steps, delay = 0 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 12
+  ghost atom cutoff = 12
+  binsize = 6, bins = 26 25 25
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair lj/cut/coul/long, perpetual
+      attributes: half, newton on
+      pair build: half/bin/newton
+      stencil: half/bin/3d
+      bin: standard
+WARNING: Inconsistent image flags (src/apps/lammps/20230802/gcc-11.4.1+fftw3_double-3.3.10+openblas-0.3.21+openmpi-4.1.5+python3-3.10.5+ffmpeg-6.0.0/lammps-2Aug2023/src/domain.cpp:815)
+Per MPI rank memory allocation (min/avg/max) = 1051 | 1051 | 1051 Mbytes
+   Step         E_bond        E_angle        E_dihed        E_impro         E_vdwl         E_coul         E_long         E_tail         E_pair         E_mol          PotEng    
+         0   229081.2       336187.61      183040.9       0             -61354.784      435563.97     -1235379.6     -13534.538     -861170.4       748309.7      -112860.69    
+Loop time of 2.564e-06 on 1 procs for 0 steps with 347550 atoms
+
+195.0% CPU use with 1 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Bond    | 0          | 0          | 0          |   0.0 |  0.00
+Kspace  | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 2.564e-06  |            |       |100.00
+
+Nlocal:         347550 ave      347550 max      347550 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:         195063 ave      195063 max      195063 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:    1.33386e+08 ave 1.33386e+08 max 1.33386e+08 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 1.333859e+08
+Ave neighs/atom = 383.7891
+Ave special neighs/atom = 11.903323
+Neighbor list builds = 0
+Dangerous builds = 0
+Total wall time: 0:00:10

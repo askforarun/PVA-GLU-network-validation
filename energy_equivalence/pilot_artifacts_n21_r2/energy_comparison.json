@@ -1,0 +1,87 @@
+{
+  "n": 21,
+  "replica": 2,
+  "atoms": 347550,
+  "simulation_mdp": "/mnt/scratch/users/ass2009/hydrogel_simulation/repository_exports/PVA-GLU-network-validation/energy_equivalence/minimize_21step_gromacs.mdp",
+  "simulation_mdp_sha256": "99ffe0f3b34e30d7a58db7369100499b59f07e9de1bb6c965478c4c7e3bf5169",
+  "lammps_potential_kcal_per_mol": -112860.69,
+  "lammps_potential_kj_per_mol": -472209.12696,
+  "gromacs_potential_kj_per_mol": -485732.75,
+  "difference_lammps_minus_gromacs_kj_per_mol": 13523.623039999977,
+  "relative_absolute_difference": 0.027841694923803218,
+  "lammps_components_kcal_per_mol": {
+    "E_bond": 229081.2,
+    "E_angle": 336187.61,
+    "E_dihed": 183040.9,
+    "E_impro": 0.0,
+    "E_vdwl": -61354.784,
+    "E_coul": 435563.97,
+    "E_long": -1235379.6,
+    "E_tail": -13534.538,
+    "E_pair": -861170.4,
+    "E_mol": 748309.7,
+    "PotEng": -112860.69
+  },
+  "lammps_components_kj_per_mol": {
+    "E_bond": 958475.7408,
+    "E_angle": 1406608.96024,
+    "E_dihed": 765843.1256,
+    "E_impro": 0.0,
+    "E_vdwl": -256708.416256,
+    "E_coul": 1822399.65048,
+    "E_long": -5168828.2464000005,
+    "E_tail": -56628.506992,
+    "E_pair": -3603136.9536,
+    "E_mol": 3130927.7848,
+    "PotEng": -472209.12696
+  },
+  "gromacs_components_kj_per_mol": {
+    "Bond": 958387.25,
+    "Angle": 1406221.0,
+    "Proper Dih.": 765213.125,
+    "LJ-14": 336232.9375,
+    "Coulomb-14": -8278367.0,
+    "LJ (SR)": -482323.46875,
+    "Disper. corr.": -113169.320312,
+    "Coulomb (SR)": 4864035.5,
+    "Coul. recip.": 58037.25,
+    "Potential": -485732.75
+  },
+  "cross_engine_component_groups_kj_per_mol": {
+    "bonded_bond": {
+      "lammps": 958475.7408,
+      "gromacs": 958387.25,
+      "lammps_minus_gromacs": 88.49080000002868
+    },
+    "bonded_angle": {
+      "lammps": 1406608.96024,
+      "gromacs": 1406221.0,
+      "lammps_minus_gromacs": 387.9602399999276
+    },
+    "proper_dihedral": {
+      "lammps": 765843.1256,
+      "gromacs": 765213.125,
+      "lammps_minus_gromacs": 630.0006000000285
+    },
+    "lennard_jones_including_1_4_and_dispersion_correction": {
+      "lammps": -256708.416256,
+      "gromacs": -259259.851562,
+      "lammps_minus_gromacs": 2551.4353059999994
+    },
+    "electrostatics_including_1_4_and_reciprocal_space": {
+      "lammps": -3346428.5959200007,
+      "gromacs": -3356294.25,
+      "lammps_minus_gromacs": 9865.654079999309
+    },
+    "potential_total": {
+      "lammps": -472209.12696,
+      "gromacs": -485732.75,
+      "lammps_minus_gromacs": 13523.623039999977
+    }
+  },
+  "lammps_energy_closure_kcal_per_mol": {
+    "pe_minus_pair_and_molecular": 0.010000000009313226,
+    "pair_minus_vdw_and_coulomb_terms": 0.013999999966472387
+  },
+  "comparison_note": "Same GRO-rounded coordinates and workflow-native force-field settings. The engines use different potential-shift and long-range correction conventions; interpret component differences before treating the total-energy difference as a conversion error."
+}

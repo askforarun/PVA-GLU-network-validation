@@ -11,10 +11,12 @@ without advancing dynamics.
 
 The comparison converts LAMMPS `real` energy units (kcal/mol) to kJ/mol and
 reports the absolute and relative difference. The LAMMPS bonded and pair
-components are retained in the JSON output for diagnosis. The numerical
-comparison has not yet been executed or assigned an acceptance tolerance;
-therefore, this folder is a test procedure, not evidence that the engines
-already agree.
+components are retained in the JSON output for diagnosis. The harness uses the
+workflow's LAMMPS pair/k-space settings and derives the GROMACS rerun MDP from
+the original simulation MDP. The first pilot used different PME settings and
+is retained separately as a superseded preliminary result. A corrected
+workflow-MDP pilot is now available below; no acceptance tolerance has been
+assigned, and the native cutoff-energy conventions differ between engines.
 
 ## Cluster environment
 
@@ -49,6 +51,7 @@ pilot):
 python energy_equivalence/run_energy_equivalence.py \
   --n 21 --replica 2 \
   --converter /path/to/lammps_to_gro/lammps_to_gro.py \
+  --simulation-mdp energy_equivalence/minimize_21step_gromacs.mdp \
   --lammps lmp --gmx gmx \
   --workdir /scratch/$USER/pva-glu-energy-n21-r2
 ```
@@ -68,13 +71,63 @@ junctions for `n=17/21/25`, respectively. The converter residue sizes are
 - Coordinates in the GRO file are stored to 0.0001 nm. The helper applies
   those exact rounded coordinates, converted back to angstroms, to a copy of
   the LAMMPS data file. It checks atom count and sequential atom ordering.
-- Both evaluations use periodic boundaries, 1.0 nm nonbonded cutoffs,
-  arithmetic sigma/geometric epsilon mixing, AMBER 1-4 scaling, and long-range
-  electrostatics. LAMMPS uses PPPM with accuracy `1e-4`; GROMACS uses PME with
-  `ewald-rtol=1e-4` and order 5. Both enable LJ dispersion energy correction.
-- PME and PPPM are different mesh algorithms, so small numerical differences
-  are possible even when the converted force-field terms are consistent.
-  Review total and component energies before choosing a pass/fail tolerance.
+- GROMACS input is derived from the exact simulation MDP supplied with
+  `--simulation-mdp`. Its force-field and nonbonded settings are preserved;
+  only integration/step and output controls are changed for the one-frame
+  rerun. `minimize_21step_gromacs.mdp` is copied from the production workflow's
+  21-step minimization input; the source path and SHA-256 are recorded in the
+  JSON output.
+- The LAMMPS input uses `lj/cut/coul/long`, arithmetic mixing, `special_bonds
+  amber`, `pair_modify tail yes`, and PPPM accuracy `1e-4`, matching the
+  workflow's anisocompression input. GROMACS uses PME, potential-shift
+  modifiers under the Verlet scheme, and `DispCorr = EnerPres`, as resolved
+  from the simulation MDP with GROMACS 2026.1. These native energy conventions
+  are not identical, so the total-energy difference alone is not a pass/fail
+  test of conversion accuracy.
+- PME and PPPM use different mesh algorithms and accuracy controls. The JSON
+  reports bonded and nonbonded components separately, including GROMACS
+  1--4, reciprocal-space, and dispersion-correction terms, so discrepancies
+  can be diagnosed before setting any tolerance.
+- `E_tail` is reported as a LAMMPS diagnostic alongside `E_vdwl`; do not add it
+  again to `PotEng` without checking the corresponding LAMMPS energy closure.
+
+## Corrected Pilot: n=21, Replica 2
+
+The same GRO-rounded coordinates were evaluated with the workflow settings and
+the bundled 21-step minimization MDP. The GROMACS log resolved PME order 4,
+Fourier spacing 0.12 nm, and `ewald-rtol=1e-5`. The total potentials were
+`-472209.13 kJ/mol` (LAMMPS) and `-485732.75 kJ/mol` (GROMACS), a difference of
+`13523.62 kJ/mol` or `2.78%` by the harness's relative-absolute definition.
+The table reports the component-group comparison. The signed difference is
+LAMMPS minus GROMACS; the relative difference is `|difference| / |GROMACS|`
+for each row.
+
+| Energy group | LAMMPS (kJ/mol) | GROMACS (kJ/mol) | Difference (kJ/mol) | Relative difference (%) |
+|---|---:|---:|---:|---:|
+| Bond | 958,475.74 | 958,387.25 | +88.49 | 0.0092 |
+| Angle | 1,406,608.96 | 1,406,221.00 | +387.96 | 0.0276 |
+| Proper dihedral | 765,843.13 | 765,213.13 | +630.00 | 0.0823 |
+| Lennard-Jones, including 1--4 and dispersion correction | -256,708.42 | -259,259.85 | +2,551.44 | 0.9841 |
+| Electrostatics, including 1--4 and reciprocal space | -3,346,428.60 | -3,356,294.25 | +9,865.65 | 0.2939 |
+| **Total potential** | **-472,209.13** | **-485,732.75** | **+13,523.62** | **2.7842** |
+
+The grouped LJ and electrostatic values combine different engine-specific
+subterms: LAMMPS `E_vdwl` and `E_coul + E_long`; GROMACS `LJ-14 + LJ (SR) +
+Disper. corr.` and `Coulomb-14 + Coulomb (SR) + Coul. recip.`, respectively.
+The complete ungrouped values are in `pilot_artifacts_n21_r2/energy_comparison.json`.
+This is a useful conversion diagnostic, not proof of exact energy equivalence:
+potential shifting, dispersion corrections, and PME/PPPM conventions still differ.
+
+## Pilot Artifacts
+
+`pilot_artifacts_n21_r2/` contains the corrected pilot's energy summary,
+component XVG, LAMMPS and GROMACS logs, resolved MDP, source TPR, one-frame TRR,
+converted GRO, generated topology files, and the same-coordinate LAMMPS data
+used for the single-point evaluation. Large files are gzip-compressed to keep
+individual repository objects below GitHub's file-size limit. The original
+compressed configuration is already present under `configurations/n21/replica2/`;
+the uncompressed source and sorted intermediate copies can be regenerated by
+the runner.
 - Total energies scale with system size. Compare the two engines for the
   **same replica/configuration**, not raw totals between different strand
   lengths or replicas.

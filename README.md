@@ -80,10 +80,25 @@ to keep individual repository files below common hosting limits.
 
 The LAMMPS-to-GROMACS file conversion is performed with
 [`lammps_to_gro`](https://github.com/askforarun/lammps_to_gro). A separate
-same-coordinate energy-equivalence test harness is provided in
-[`energy_equivalence/`](energy_equivalence/). It evaluates LAMMPS and
-GROMACS energies for the same converted coordinates; no energy-equivalence
-result is claimed until that test is run and reviewed.
+same-coordinate single-point energy comparison is provided in
+[`energy_equivalence/`](energy_equivalence/). The corrected pilot used the
+same GRO-rounded coordinates in both engines for n=21, replica 2 (347,550
+atoms). Differences are LAMMPS minus GROMACS; relative error is
+`|difference| / |GROMACS|`.
+
+| Energy group | LAMMPS (kJ/mol) | GROMACS (kJ/mol) | Difference (kJ/mol) | Relative error (%) |
+|---|---:|---:|---:|---:|
+| Bond | 958,475.74 | 958,387.25 | +88.49 | 0.0092 |
+| Angle | 1,406,608.96 | 1,406,221.00 | +387.96 | 0.0276 |
+| Proper dihedral | 765,843.13 | 765,213.13 | +630.00 | 0.0823 |
+| Lennard-Jones, including 1--4 and dispersion correction | -256,708.42 | -259,259.85 | +2,551.44 | 0.9841 |
+| Electrostatics, including 1--4 and reciprocal space | -3,346,428.60 | -3,356,294.25 | +9,865.65 | 0.2939 |
+| **Total potential** | **-472,209.13** | **-485,732.75** | **+13,523.62** | **2.7842** |
+
+The table is a report of this pilot, not a claim of exact energy equivalence.
+The detailed component breakdown, settings, logs, and checksummed pilot files
+are in [`energy_equivalence/README.md`](energy_equivalence/README.md) and
+[`energy_equivalence/pilot_artifacts_n21_r2/`](energy_equivalence/pilot_artifacts_n21_r2/).
 
 To preprocess a representative first equilibration stage, decompress the two
 compressed files in one replica directory and run `grompp` from that directory:
